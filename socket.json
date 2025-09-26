@@ -1,0 +1,5 @@
+{
+    "name": "soket",
+    "script": "soketi",
+    "args": "start --config=/var/www/html/socket-config.json"
+}

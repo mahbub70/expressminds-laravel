@@ -1,0 +1,5 @@
+{
+    "name": "websocket",
+    "script": "soketi",
+    "args": "start"
+}
