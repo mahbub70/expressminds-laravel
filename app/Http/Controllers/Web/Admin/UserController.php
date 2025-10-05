@@ -79,6 +79,8 @@ class UserController extends Controller
      */
     public function update(UserFormRequest $request, User $user)
     {
+        // dd($request->all());
+
         if($user->id == auth()->user()->getAuthIdentifier() || $user->hasRole('superadmin')) {
 
             if(request()->get('deactivated') || !request()->get('kyc_verified') || !request()->get('email_verified')) {
@@ -101,6 +103,24 @@ class UserController extends Controller
             $data['kyc_verified_at'] = Carbon::now();
         } elseif(!request()->get('kyc_verified') && $user->kyc_verified_at) {
             $data['kyc_verified_at'] = null;
+        }
+
+        if(request()->get('kyc_starter_verified') && !$user->kyc_starter_verified_at) {
+            $data['kyc_starter_verified_at'] = Carbon::now();
+        } elseif(!request()->get('kyc_starter_verified') && $user->kyc_starter_verified_at) {
+            $data['kyc_starter_verified_at'] = null;
+        }
+
+        if(request()->get('kyc_intermediate_verified') && !$user->kyc_intermediate_verified_at) {
+            $data['kyc_intermediate_verified_at'] = Carbon::now();
+        } elseif(!request()->get('kyc_intermediate_verified') && $user->kyc_intermediate_verified_at) {
+            $data['kyc_intermediate_verified_at'] = null;
+        }
+
+        if(request()->get('kyc_pro_verified') && !$user->kyc_pro_verified_at) {
+            $data['kyc_pro_verified_at'] = Carbon::now();
+        } elseif(!request()->get('kyc_pro_verified') && $user->kyc_pro_verified_at) {
+            $data['kyc_pro_verified_at'] = null;
         }
 
         $this->userRepository->update($user->id, $data);

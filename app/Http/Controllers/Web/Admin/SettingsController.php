@@ -30,6 +30,8 @@ class SettingsController extends Controller
             'stripe' => $settingsService->getSettings('stripe'),
             'notification' => $settingsService->getSettings('notification'),
             'social' => $settingsService->getSettings('social'),
+            'kyc'       => $settingsService->getSettings('kyc'),
+            'automaticKycWebhookUrl'   => route('automatic.user.kyc.webhook'),
         ]);
     }
 

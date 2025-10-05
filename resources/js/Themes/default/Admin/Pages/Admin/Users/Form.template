@@ -120,10 +120,31 @@
                     </div>
                 </div>
                 <div class="pr-6 pb-8 w-full lg:w-1/2">
-                    <label class="form-label block mr-2 mb-3">KYC Verified</label>
+                    <label class="form-label block mr-2 mb-3">KYC Verified (Manual)</label>
                     <t-toggle v-model="form.kyc_verified" />
                     <div class="text-red-600 mb-3" v-if="errors.kyc_verified">
                         {{ errors.kyc_verified }}
+                    </div>
+                </div>
+                <div class="pr-6 pb-8 w-full lg:w-1/2">
+                    <label class="form-label block mr-2 mb-3">KYC Verified (Starter)</label>
+                    <t-toggle v-model="form.kyc_starter_verified" />
+                    <div class="text-red-600 mb-3" v-if="errors.kyc_starter_verified">
+                        {{ errors.kyc_starter_verified }}
+                    </div>
+                </div>
+                <div class="pr-6 pb-8 w-full lg:w-1/2">
+                    <label class="form-label block mr-2 mb-3">KYC Verified (Intermediate)</label>
+                    <t-toggle v-model="form.kyc_intermediate_verified" />
+                    <div class="text-red-600 mb-3" v-if="errors.kyc_intermediate_verified">
+                        {{ errors.kyc_intermediate_verified }}
+                    </div>
+                </div>
+                <div class="pr-6 pb-8 w-full lg:w-1/2">
+                    <label class="form-label block mr-2 mb-3">KYC Verified (Pro)</label>
+                    <t-toggle v-model="form.kyc_pro_verified" />
+                    <div class="text-red-600 mb-3" v-if="errors.kyc_pro_verified">
+                        {{ errors.kyc_pro_verified }}
                     </div>
                 </div>
                 <div class="pr-6 pb-8 w-full lg:w-1/2">

@@ -45,7 +45,6 @@ class WalletController extends Controller
         $this->walletService = $walletService;
     }
 
-
     public function index()
     {
         return new WalletCollection($this->walletService->getWallets());

@@ -42,6 +42,9 @@
                 <div @click="setSection('social')" class="tabs-nav__item" :class="{'tabs-nav__active': section == 'social'}">
                     <h4>Social</h4>
                 </div>
+                <div @click="setSection('kyc')" class="tabs-nav__item" :class="{'tabs-nav__active': section == 'kyc'}">
+                    <h4>Automatic KYC</h4>
+                </div>
             </div>
         </div>
     </div>
@@ -309,8 +312,6 @@
         </form>
     </div>
 
-
-
     <div v-if="section == 'bnb'" class="bg-white rounded shadow overflow-hidden w-full">
         <form @submit.prevent="submit('bnb')">
             <div class="p-8 -mr-6 -mb-8 flex flex-wrap">
@@ -475,4 +476,33 @@
             </div>
         </form>
     </div>
+
+    <div v-if="section == 'kyc'" class="bg-white rounded shadow overflow-hidden w-full">
+        <form @submit.prevent="submit('kyc')">
+            <div class="p-8 -mr-6 -mb-8 flex flex-wrap">
+
+                <div class="pr-6 pb-8 w-full">
+                    <div class="font-weight-bold text-xl border-b mb-2 pb-4 font-medium">KYC Settings</div>
+                    <span class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white rounded ml-2 bg-green-400">KYC Provider: {{kyc.provider}}</span>
+                </div>
+
+                <div class="pr-6 pb-8 w-full">
+                    <label class="form-label block mr-2 mb-3">Enable KYC</label>
+                    <t-toggle v-model="kyc.status" />
+                </div>
+
+                <text-input v-model="kyc.api_key" class="pr-6 pb-8 w-full lg:w-1/2" label="API Key" />
+
+                <div class="pr-6 pb-8 w-full">
+                    <div class="font-weight-bold text-xl border-b mb-2 pb-4 font-medium">Webhook URL</div>
+                    <span class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none rounded ml-2">{{automaticKycWebhookUrl}}</span>
+                </div>
+
+            </div>
+            <div class="px-8 py-4 bg-gray-100 border-t border-gray-200 flex items-center">
+                <loading-button :loading="sending" class="btn-indigo ml-auto" type="submit">Update KYC Settings</loading-button>
+            </div>
+        </form>
+    </div>
+
 </app-layout>

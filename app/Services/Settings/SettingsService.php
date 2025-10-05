@@ -23,7 +23,7 @@ class SettingsService {
             $this->update($field, $value, get_settings_by_name($key));
         }
 
-        Artisan::queue('horizon:terminate');
+        // Artisan::queue('horizon:terminate');
     }
 
     /**
@@ -187,6 +187,16 @@ class SettingsService {
                 'coinmarketcap' => $settings['coinmarketcap'] ?? '',
                 'github' => $settings['github'] ?? '',
                 'linkedin' => $settings['linkedin'] ?? '',
+            ];
+        }
+
+        if($key == "kyc") {
+            $settings = Setting::get('kyc');
+
+            return [
+                'status'    => isset($settings['status']) && $settings['status'] == 1,
+                'provider'  => $settings['provider'] ?? '',
+                'api_key'   => $settings['api_key'] ?? '',
             ];
         }
     }

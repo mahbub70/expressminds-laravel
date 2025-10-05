@@ -81,6 +81,10 @@ class SettingsFormRequest extends FormRequest
             'notification.fiat_withdrawals' => ['sometimes', 'required', 'boolean'],
             'notification.kyc_received' => ['sometimes', 'required', 'boolean'],
             'notification.new_user_registered' => ['sometimes', 'required', 'boolean'],
+
+            'kyc.api_key'     => ['sometimes', 'required', 'max:1000'],
+            'kyc.provider'    => ['sometimes', 'required', 'max:1000'],
+            'kyc.status'      => ['sometimes', 'required', 'boolean'],
         ];
     }
 
@@ -136,6 +140,10 @@ class SettingsFormRequest extends FormRequest
             'notification.fiat_withdrawals' => "Fiat Withdrawals",
             'notification.kyc_received' => "KYC Received",
             'notification.new_user_registered' => "New User Registered",
+
+            'kyc.api_key'   => 'API Key',
+            'kyc.provider'  => 'Provider',
+            'kyc.status'    => 'Status',
         ];
     }
 }

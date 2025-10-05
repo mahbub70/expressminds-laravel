@@ -40,7 +40,9 @@ export default Template({
         recaptcha: Object,
         stripe: Object,
         notification: Object,
-        social: Object
+        social: Object,
+        kyc: Object,
+        automaticKycWebhookUrl: String,
     },
     data() {
         return {
@@ -149,6 +151,10 @@ export default Template({
 
             if(key == 'social') {
                 this.form = { social: this.social };
+            }
+
+            if(key == 'kyc') {
+                this.form = { kyc: this.kyc };
             }
 
             this.$inertia.put(this.route('admin.settings.update'), this.form, afterRequest);

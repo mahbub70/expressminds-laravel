@@ -344,6 +344,23 @@ const BITCOIN_SETTINGS = [
     ],
 ];
 
+const KYC_SETTINGS = [
+    'api_key' => [
+        'type' => 'string',
+        'location' => 'database',
+        'key' => 'kyc.api_key'
+    ],
+    'provider' => [
+        'type' => 'string',
+        'location' => 'database',
+        'key' => 'kyc.provider'
+    ],
+    'status' => [
+        'type' => 'string',
+        'location' => 'database',
+        'key' => 'kyc.status'
+    ],
+];
 
 if ( ! function_exists('get_settings_by_name')) {
     function get_settings_by_name($key)
@@ -375,6 +392,8 @@ if ( ! function_exists('get_settings_by_name')) {
                 return SOCIAL_SETTINGS;
             case 'bitcoin':
                 return BITCOIN_SETTINGS;
+            case 'kyc':
+                return KYC_SETTINGS;
         }
     }
 }

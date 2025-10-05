@@ -45,7 +45,13 @@ class User extends Authenticatable implements MustVerifyEmail
         'twitter_id',
         'is_online',
         'last_seen_at',
-        'p2p_trade_ban'
+        'p2p_trade_ban',
+        'kyc_starter_verified_at',
+        'kyc_intermediate_verified_at',
+        'kyc_pro_verified_at',
+        'kyc_string_status',
+        'kyc_reject_reason',
+        'kyc_verification_id'
     ];
 
     /**
@@ -73,13 +79,17 @@ class User extends Authenticatable implements MustVerifyEmail
         'p2p_trade_ban' => 'boolean',
         'last_seen_at' => "datetime:Y-m-d H:i:s",
         'peer_username_updated_at' => "datetime:Y-m-d H:i:s",
+        'kyc_reject_reason'     => 'object'
     ];
 
     protected $appends = [
         'email_verified',
         'kyc_verified',
         'is_online',
-        'nickname'
+        'nickname',
+        'kyc_starter_verified',
+        'kyc_intermediate_verified',
+        'kyc_pro_verified',
     ];
 
     public function getEmailVerifiedAttribute() {
@@ -111,6 +121,18 @@ class User extends Authenticatable implements MustVerifyEmail
         }
 
         return $username;
+    }
+
+    public function getKycStarterVerifiedAttribute() {
+        return (bool)$this->kyc_starter_verified_at;
+    }
+
+    public function getKycIntermediateVerifiedAttribute() {
+        return (bool)$this->kyc_intermediate_verified_at;
+    }
+
+    public function getKycProVerifiedAttribute() {
+        return (bool)$this->kyc_pro_verified_at;
     }
 }
 
