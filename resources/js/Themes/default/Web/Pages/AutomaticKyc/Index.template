@@ -10,26 +10,26 @@
                     <div class="form-components__block">
                         <div class="form-components__block-item block-text">
                             <p v-if="!isVerified">
-                                {{ $t("Please complete your KYC verification to unlock full access to the platform. This helps us ensure security and compliance.") }}
+                                {{ $t("Please complete your KYC verification to unlock full access to the platform. This helps us ensure security and compliance. You will be redirected to the KYC verification page. After completing the verification process, you can manually return to this page.") }}
                             </p>
                             <p v-else class="form-success__text">
                                 {{ $t('Your KYC is already verified. Thank you!') }}
                             </p>
 
                             <p v-if="plan == 'intermediate'">
-                                {{ $t("You have exceed your balance uses limit to greater then BWP100000. You need to re-verify your KYC information. Please continue your verification.") }}
+                                {{ $t("You have exceed your balance uses limit to greater then BWP100000. You need to re-verify your KYC information. Please continue your verification. You will be redirected to the KYC verification page. After completing the verification process, you can manually return to this page.") }}
                             </p>
 
                             <p v-if="plan == 'pro'">
-                                {{ $t("You have exceed your balance uses limit to greater then BWP1000000. You need to re-verify your KYC information. Please continue your verification.") }}
+                                {{ $t("You have exceed your balance uses limit to greater then BWP1000000. You need to re-verify your KYC information. Please continue your verification. You will be redirected to the KYC verification page. After completing the verification process, you can manually return to this page.") }}
                             </p>
 
-                            <p v-if="kycStringStatus == 'submitted'">
+                            <p v-if="kycStringStatus == 'submitted'" class="form-success__text">
                                 {{ $t("Your KYC information is submitted, Please wait for confirmation!") }}
                             </p>
 
-                            <p v-if="kycStringStatus == 'rejected'">
-                                {{ $t("Your KYC document is rejected, please re-submit again. ") }} <br />
+                            <p v-if="kycStringStatus == 'rejected'" class="form-warning__text">
+                                {{ $t("Your KYC document is rejected, please re-submit again.") }} <br />
 
                                 {{ $t(rejectReason) }}
                             </p>

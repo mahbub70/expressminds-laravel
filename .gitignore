@@ -28,3 +28,4 @@ laravel-echo-server.lock
 /mu-vendor/vendor/
 socket-config.json
 *.zip
+*.sql

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->timestamp('kyc_starter_verified_at')->after("kyc_verified_at")->nullable();
             $table->timestamp('kyc_intermediate_verified_at')->after("kyc_starter_verified_at")->nullable();
             $table->timestamp('kyc_pro_verified_at')->after("kyc_intermediate_verified_at")->nullable();
-            $table->timestamp('kyc_string_status')->after("kyc_pro_verified_at")->nullable()->comment("submitted, approved, rejected, null");
+            $table->string('kyc_string_status')->after("kyc_pro_verified_at")->nullable()->comment("submitted, approved, rejected, null");
             $table->string('kyc_verification_id')->nullable()->comment('kyc automatic provider verification id');
             $table->text('kyc_reject_reason')->nullable()->comment("automatic kyc reject reason");
         });

@@ -44,7 +44,7 @@ class KycVerified
         $auth_user = auth()->user();
         
         // check automatic KYC
-        if($bwp_wallet && $automatic_status && (!$auth_user->kyc_starter_verified_at || !$auth_user->kyc_intermediate_verified_at || !$auth_user->kyc_pro_verified_at)){
+        if(!$auth_user->hasRole("admin") && !$auth_user->hasRole("superadmin") && $bwp_wallet && $automatic_status && (!$auth_user->kyc_starter_verified_at || !$auth_user->kyc_intermediate_verified_at || !$auth_user->kyc_pro_verified_at)){
             $bwp_wallet_balance = $bwp_wallet->balance_in_wallet;
 
             if((float) $bwp_wallet_balance >= 0 && (float) $bwp_wallet_balance <= 100000 && !$auth_user->kyc_starter_verified_at) { // starter plan verification need
@@ -58,7 +58,7 @@ class KycVerified
         }
 
         // check manual KYC
-        if($manual_status && !auth()->user()->kyc_verified_at) {
+        if(!$auth_user->hasRole("admin") && !$auth_user->hasRole("superadmin") && $manual_status && !auth()->user()->kyc_verified_at) {
             return Redirect::route('user.kyc');
         }
 

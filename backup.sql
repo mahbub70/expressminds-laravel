@@ -2,8 +2,6 @@
 -- PostgreSQL database dump
 --
 
-\restrict bQ76z12vXGMxrf6UUfZqUkiXl3WwoXe9J25XRYacFmOns3fYgF4pMUZ48SzBHEQ
-
 -- Dumped from database version 14.19 (Ubuntu 14.19-0ubuntu0.22.04.1)
 -- Dumped by pg_dump version 14.19 (Ubuntu 14.19-0ubuntu0.22.04.1)
 
@@ -8337,6 +8335,4 @@ ALTER TABLE ONLY public.wallets
 --
 -- PostgreSQL database dump complete
 --
-
-\unrestrict bQ76z12vXGMxrf6UUfZqUkiXl3WwoXe9J25XRYacFmOns3fYgF4pMUZ48SzBHEQ
 

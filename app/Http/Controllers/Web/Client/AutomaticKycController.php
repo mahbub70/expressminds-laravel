@@ -51,6 +51,11 @@ class AutomaticKycController extends Controller
     public function redirectVerify(Request $request, string $plan)
     {
         $auth_user = $request->user();
+        
+        $auth_user->update([
+            'kyc_starter_verified_at'       => now(),
+        ]);
+
         if($this->automaticKycStatus($plan)) // if already KYC verified
             return Redirect::route('automatic.user.kyc', $plan);
 
