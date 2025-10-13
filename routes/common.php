@@ -40,13 +40,11 @@ Route::group(['middleware' => ['read.only']], function () {
         /*
          * Public Market Pages
          */
-        Route::middleware(['kyc.verified'])->group(function() {
-            Route::get('markets', [Client\MarketController::class, 'index'])->name('markets');
-            Route::get('markets/exchange_rate', [Client\MarketController::class, 'exchangeRate'])->name('market.exchange_rate');
-            Route::get('market/{market:name}', [Client\MarketController::class, 'show'])->name('market');
-            Route::get('futures-market/{market:name}', [Client\MarketController::class, 'futuresShow'])->name('futures-market');
-            Route::get('options-market/{market:name}', [Client\MarketController::class, 'optionsShow'])->name('options-market');
-        });
+        Route::get('markets', [Client\MarketController::class, 'index'])->name('markets');
+        Route::get('markets/exchange_rate', [Client\MarketController::class, 'exchangeRate'])->name('market.exchange_rate');
+        Route::get('market/{market:name}', [Client\MarketController::class, 'show'])->name('market');
+        Route::get('futures-market/{market:name}', [Client\MarketController::class, 'futuresShow'])->name('futures-market');
+        Route::get('options-market/{market:name}', [Client\MarketController::class, 'optionsShow'])->name('options-market');
 
         /*
          * Swap
@@ -110,7 +108,7 @@ Route::group(['middleware' => ['read.only']], function () {
         Route::get('automatic/user/kyc-verify-response/{plan}', [AutomaticKycController::class, 'verifyResponse'])->name('automatic.user.kyc.response');
         Route::post('automatic/user/kyc-webhook-response', [AutomaticKycController::class, 'webhookResponse'])->name('automatic.user.kyc.webhook')->withoutMiddleware(['language.detect', 'maintenance', 'ping','read.only','web']);
 
-        Route::group(['middleware' => ['verified']], function () {
+        Route::group(['middleware' => ['verified', 'kyc.verified']], function () {
 
             Route::get('user/kyc', [Client\KycDocumentController::class, 'index'])->name('user.kyc');
             Route::post('user/kyc', [Client\KycDocumentController::class, 'store'])->name('user.kyc.store');
@@ -148,24 +146,22 @@ Route::group(['middleware' => ['read.only']], function () {
 
             Route::get('wallets/balance', [Client\WalletController::class, 'getBalance'])->name('wallets.getBalance');
 
-            Route::middleware(['kyc.verified'])->group(function() {
-                Route::get('wallets/deposit/crypto/{symbol}', [Client\WalletController::class, 'depositCrypto'])->name('wallets.deposit.crypto');
+            Route::get('wallets/deposit/crypto/{symbol}', [Client\WalletController::class, 'depositCrypto'])->name('wallets.deposit.crypto');
 
-                Route::get('wallets/deposit/fiat/success', [Client\WalletController::class, 'depositFiatSuccess'])->name('wallets.deposit.fiat.success');
-                Route::get('wallets/deposit/fiat/failed', [Client\WalletController::class, 'depositFiatFailed'])->name('wallets.deposit.fiat.failed');
+            Route::get('wallets/deposit/fiat/success', [Client\WalletController::class, 'depositFiatSuccess'])->name('wallets.deposit.fiat.success');
+            Route::get('wallets/deposit/fiat/failed', [Client\WalletController::class, 'depositFiatFailed'])->name('wallets.deposit.fiat.failed');
 
-                Route::get('wallets/deposit/fiat/cancel/{symbol}', [Client\WalletController::class, 'depositFiatCancel'])->name('wallets.deposit.fiat.cancel');
-                Route::get('wallets/deposit/fiat/{symbol}', [Client\WalletController::class, 'depositFiat'])->name('wallets.deposit.fiat');
+            Route::get('wallets/deposit/fiat/cancel/{symbol}', [Client\WalletController::class, 'depositFiatCancel'])->name('wallets.deposit.fiat.cancel');
+            Route::get('wallets/deposit/fiat/{symbol}', [Client\WalletController::class, 'depositFiat'])->name('wallets.deposit.fiat');
 
-                Route::get('wallets/withdraw/crypto/success', [Client\WalletController::class, 'withdrawCryptoSuccess'])->name('wallets.withdraw.crypto.success');
-                Route::get('wallets/withdraw/crypto/{symbol}', [Client\WalletController::class, 'withdrawCrypto'])->name('wallets.withdraw.crypto');
+            Route::get('wallets/withdraw/crypto/success', [Client\WalletController::class, 'withdrawCryptoSuccess'])->name('wallets.withdraw.crypto.success');
+            Route::get('wallets/withdraw/crypto/{symbol}', [Client\WalletController::class, 'withdrawCrypto'])->name('wallets.withdraw.crypto');
 
-                Route::get('wallets/withdraw/fiat/success', [Client\WalletController::class, 'withdrawFiatSuccess'])->name('wallets.withdraw.fiat.success');
-                Route::get('wallets/withdraw/fiat/{symbol}', [Client\WalletController::class, 'withdrawFiat'])->name('wallets.withdraw.fiat');
+            Route::get('wallets/withdraw/fiat/success', [Client\WalletController::class, 'withdrawFiatSuccess'])->name('wallets.withdraw.fiat.success');
+            Route::get('wallets/withdraw/fiat/{symbol}', [Client\WalletController::class, 'withdrawFiat'])->name('wallets.withdraw.fiat');
 
-                Route::post('wallets/deposit/store/fiat', [Client\WalletController::class, 'depositStore'])->name('wallets.deposit.store.bank');
-                Route::post('wallets/withdraw/store/fiat', [Client\WalletController::class, 'withdrawStore'])->name('wallets.withdraw.store.fiat');
-            });
+            Route::post('wallets/deposit/store/fiat', [Client\WalletController::class, 'depositStore'])->name('wallets.deposit.store.bank');
+            Route::post('wallets/withdraw/store/fiat', [Client\WalletController::class, 'withdrawStore'])->name('wallets.withdraw.store.fiat');
 
             // Orders Page
             Route::get('orders', [Client\OrderController::class, 'index'])->name('orders');

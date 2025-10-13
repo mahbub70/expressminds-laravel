@@ -95,7 +95,7 @@ class WalletService {
     public function getWallets($user_id = false) {
 
         // If user not defined then take from current user
-        if(!$user_id)
+        if(!$user_id && auth()->user())
             $user_id = auth()->user()->id;
 
         return $this->walletRepository->getWallets($user_id);
