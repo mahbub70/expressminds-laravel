@@ -54,7 +54,6 @@ class KycVerified
             }else if((float) $bwp_wallet_balance > 1000000 && !$auth_user->kyc_pro_verified_at) {
                 return Redirect::route('automatic.user.kyc', 'pro');
             }
-
         }
 
         // check manual KYC

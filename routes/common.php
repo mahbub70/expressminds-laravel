@@ -110,8 +110,8 @@ Route::group(['middleware' => ['read.only']], function () {
 
         Route::group(['middleware' => ['verified', 'kyc.verified']], function () {
 
-            Route::get('user/kyc', [Client\KycDocumentController::class, 'index'])->name('user.kyc');
-            Route::post('user/kyc', [Client\KycDocumentController::class, 'store'])->name('user.kyc.store');
+            Route::get('user/kyc', [Client\KycDocumentController::class, 'index'])->name('user.kyc')->withoutMiddleware(['kyc.verified']);
+            Route::post('user/kyc', [Client\KycDocumentController::class, 'store'])->name('user.kyc.store')->withoutMiddleware(['kyc.verified']);
 
             Route::group(['middleware' => ['throttle:upload']], function () {
                 Route::post('/upload', [Client\FileController::class, 'upload'])->name('user-file-upload');
